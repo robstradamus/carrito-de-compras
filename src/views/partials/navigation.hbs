@@ -1,0 +1,46 @@
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+    <span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navbarNav">
+    <ul class="navbar-nav me-auto">
+        {{#if user}}
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Categorias</a>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="/categorias">Listado</a></li>
+                    <li><a class="dropdown-item" href="/categorias/registrar">Registrar</a></li>
+                </ul>
+            </li>
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Productos</a>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="/productos">Listado</a></li>
+                    <li><a class="dropdown-item" href="/productos/registrar">Registrar</a></li>
+                </ul>
+            </li>            
+            <li class="nav-item">
+                <a class="nav-link" href="/catalogo">Catalogo</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/carro">
+                    Carrito
+                    {{#if cartItemsCount}}
+                    <span class="badge bg-danger ms-1">{{cartItemsCount}}</span>
+                    {{/if}}
+                </a>
+            </li>
+        {{/if}}
+    </ul>
+    <ul class="navbar-nav">
+        {{#if user}}
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"> {{user.nombre}} </a>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="/carro/historial">Historial</a></li>
+                    <li><a class="dropdown-item" href="/auth/logout">Cerrar Sesion</a></li>
+                </ul>
+            </li>
+        {{/if}}
+    </ul>
+</div>

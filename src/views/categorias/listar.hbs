@@ -1,0 +1,109 @@
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1>Listado de Categorías</h1>
+                <a href="/categorias/registrar" class="btn btn-primary">Nueva Categoría</a>
+            </div>
+            {{#if varMensaje}}
+            <div class="alert alert-{{varEstiloMensaje}}">
+                {{#each varMensaje}}
+                    <p class="mb-0">{{this.msg}}</p>
+                {{/each}}
+            </div>
+            {{/if}}
+            <div class="card mb-4">
+                <div class="card-body">
+                    <form action="/categorias" method="GET" class="row g-3">
+                        <div class="col-md-8">
+                            <label for="buscar" class="form-label">Buscar Categorias</label>
+                            <input type="text" class="form-control" id="buscar" name="buscar" value="{{terminoBusqueda}}" placeholder="Nombre de la categoría...">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100">Buscar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <p class="text-muted mb-0">
+                    {{#if categorias.length}}
+                        Mostrando {{categorias.length}} de {{totalCategorias}} categorías
+                    {{else}}
+                        No se encontraron categorías
+                    {{/if}}
+                </p>
+                {{#if terminoBusqueda}}
+                <a href="/categorias" class="btn btn-outline-secondary btn-sm">Limpiar busqueda</a>
+                {{/if}}
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Todas las Categorias</h5>
+                </div>
+                <div class="card-body">
+                    {{#if categorias.length}}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{#each categorias}}
+                                <tr>
+                                    <td>{{this.id}}</td>
+                                    <td>{{this.nombre}}</td>
+                                    <td>
+                                        <a href="/categorias/editar/{{this.id}}" class="btn btn-sm btn-warning">Modificar</a>
+                                        <a href="/categorias/eliminar/{{this.id}}" class="btn btn-sm btn-danger">Eliminar</a>
+                                    </td>
+                                </tr>
+                                {{/each}}
+                            </tbody>
+                        </table>
+                    </div>
+                    {{#if totalPaginas}}
+                    <nav aria-label="Paginación de categorías" class="mt-4">
+                        <ul class="pagination justify-content-center">
+                            {{#if (gt paginaActual 1)}}
+                            <li class="page-item">
+                                <a class="page-link" href="?pagina={{subtract paginaActual 1}}&buscar={{terminoBusqueda}}">Anterior</a>
+                            </li>
+                            {{else}}
+                            <li class="page-item disabled">
+                                <span class="page-link">Anterior</span>
+                            </li>
+                            {{/if}}
+                            <li class="page-item active">
+                                <span class="page-link">Página {{paginaActual}} de {{totalPaginas}}</span>
+                            </li>
+                            {{#if (lt paginaActual totalPaginas)}}
+                            <li class="page-item">
+                                <a class="page-link" href="?pagina={{add paginaActual 1}}&buscar={{terminoBusqueda}}">Siguiente </a>
+                            </li>
+                            {{else}}
+                            <li class="page-item disabled">
+                                <span class="page-link">Siguiente</span>
+                            </li>
+                            {{/if}}
+                        </ul>
+                    </nav>
+                    {{/if}}
+                    {{else}}
+                    <div class="text-center py-4">
+                        <p class="text-muted">No hay categorías registradas</p>
+                        <a href="/categorias/registrar" class="btn btn-primary">Crear categoría</a>
+                    </div>
+                    {{/if}}
+                </div>
+            </div>
+            <div class="mt-3">
+                <a href="/dashboard" class="btn btn-outline-secondary">Dashboard</a>
+            </div>
+        </div>
+    </div>
+</div>

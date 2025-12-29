@@ -1,0 +1,38 @@
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="jumbotron bg-light p-4 rounded mb-4">
+                <h1 class="display-4">Hola, {{user.nombre}}!</h1>
+                <p class="lead">Panel de Control</p>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="card-title mb-0">Mis Datos</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Nombre:</strong> {{user.nombre}} {{user.apellido}}</p>
+                    <p><strong>Email:</strong> {{user.email}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-success text-white">
+                    <h5 class="card-title mb-0">Acciones</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="/categorias" class="btn btn-outline-warning btn-sm">Categorías</a>
+                        <a href="/productos" class="btn btn-outline-info btn-sm">Productos</a>
+                        <a href="/catalogo" class="btn btn-outline-primary btn-sm">Catalogo</a>
+                        <a href="/carro" class="btn btn-outline-success btn-sm">Carrito</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

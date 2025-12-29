@@ -1,0 +1,95 @@
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title mb-0">Editar Producto</h4>
+                </div>
+                <div class="card-body">
+                    
+                    {{#if varMensaje}}
+                    <div class="alert alert-{{varEstiloMensaje}}">
+                        {{#each varMensaje}}
+                            <p class="mb-0">{{this.msg}}</p>
+                        {{/each}}
+                    </div>
+                    {{/if}}
+
+                    <form action="/productos/editar/{{producto.id}}" method="POST" enctype="multipart/form-data">
+                        <div class="row">
+                            <!-- Nombre del Producto -->
+                            <div class="col-md-6 mb-3">
+                                <label for="nombre" class="form-label">Nombre del Producto</label>
+                                <input type="text" class="form-control" id="nombre" name="nombre" 
+                                       value="{{producto.nombre}}" required>
+                            </div>
+
+                            <!-- Categoría -->
+                            <div class="col-md-6 mb-3">
+                                <label for="id_categoria" class="form-label">Categoría</label>
+                                <select class="form-select" id="id_categoria" name="id_categoria" required>
+                                    <option value="">Seleccionar categoría</option>
+                                    {{#each categorias}}
+                                    <option value="{{this.id}}" {{#if (eq this.id ../producto.id_categoria)}}selected{{/if}}>
+                                        {{this.nombre}}
+                                    </option>
+                                    {{/each}}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <!-- Precio -->
+                            <div class="col-md-4 mb-3">
+                                <label for="precio" class="form-label">Precio</label>
+                                <input type="number" class="form-control" id="precio" name="precio" 
+                                       step="0.01" min="0.01" value="{{producto.precio}}" required>
+                                <div class="form-text">Ej: 19.99</div>
+                            </div>
+
+                            <!-- Stock -->
+                            <div class="col-md-4 mb-3">
+                                <label for="stock" class="form-label">Stock</label>
+                                <input type="number" class="form-control" id="stock" name="stock" 
+                                       min="0" value="{{producto.stock}}" required>
+                            </div>
+
+                            <!-- Stock Mínimo -->
+                            <div class="col-md-4 mb-3">
+                                <label for="stock_minimo" class="form-label">Stock Mínimo</label>
+                                <input type="number" class="form-control" id="stock_minimo" name="stock_minimo" min="0" value="{{producto.stock_minimo}}" required>
+                            </div>
+                        </div>
+
+                        <!-- Imagen Actual -->
+                        <div class="mb-3">
+                            <label class="form-label">Imagen Actual</label>
+                            <div>
+                                {{#if producto.imagen}}
+                                <img src="/images/{{producto.imagen}}" alt="{{producto.nombre}}" 
+                                     style="max-width: 200px; max-height: 200px;" class="img-thumbnail mb-2">
+                                <br>
+                                <small class="text-muted">{{producto.imagen}}</small>
+                                {{else}}
+                                <div class="text-muted">No hay imagen</div>
+                                {{/if}}
+                            </div>
+                        </div>
+
+                        <!-- Nueva Imagen -->
+                        <div class="mb-3">
+                            <label for="imagen" class="form-label">Cambiar Imagen (opcional)</label>
+                            <input type="file" class="form-control" id="imagen" name="imagen" 
+                                   accept=".jpg,.jpeg,.png,.gif">
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-warning">Actualizar Producto</button>
+                            <a href="/productos" class="btn btn-outline-secondary">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
